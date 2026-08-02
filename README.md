@@ -13,9 +13,7 @@ My name is Wesley Gabryel, I am Brazilian and I live in Ariquemes/RO. I am curre
 - CSS 🎨
 - JavaScript ⚡
 
-[![GitHub](https://img.shields.io/badge/GitHub-%23121011.svg?&logo=github&logoColor=white)](https://github.com/wesleygabryel)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-blue?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/wesley-gabryel-dias-99330741b/)
-[![TikTok](https://img.shields.io/badge/TikTok-black?logo=tiktok&logoColor=white)](https://www.tiktok.com/@wesley_gabryel3)
+<a href="https://github.com/wesleygabryel" target="_blank"> <img src="https://img.shields.io/badge/GitHub-%23121011.svg?&logo=github&logoColor=white" alt="GitHub"> </a> <a href="https://www.linkedin.com/in/wesley-gabryel-dias-99330741b" target="_blank"> <img src="https://img.shields.io/badge/LinkedIn-blue?logo=linkedin&logoColor=white" alt="LinkedIn"> </a> <a href="https://www.tiktok.com/@wesley_gabryel3" target="_blank"> <img src="https://img.shields.io/badge/TikTok-black?logo=tiktok&logoColor=white" alt="TikTok"> </a>
 
 <p align="center">
   <img alt="GIF" src="./assets/RainbowPls.gif" height="50vw">
