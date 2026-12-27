@@ -1,0 +1,31 @@
+name: Atualizar mapa de atividade
+on:
+  schedule:
+    - cron: '23 12 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/update_activity.py', '.github/workflows/activity.yml']
+permissions:
+  contents: write
+concurrency:
+  group: activity-dashboard
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Consultar somente os nove repositórios públicos e renderizar
+        run: python3 tools/update_activity.py --refresh
+      - name: Publicar somente se os dados mudaram
+        run: |
+          git add tools/year-activity.json assets/snake-atividade.svg assets/atividade-3d.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore(profile): atualizar mapa de atividade real'
+          git push origin HEAD:main
