@@ -16,14 +16,38 @@ Sou um estudante de programação de Ariquemes, Rondônia. Curto transformar ide
 
 ## Projetos em destaque
 
+### Momentum — meu companheiro de evolução
+
+<table>
+<tr>
+<td align="center" width="180">
+  <a href="https://wesleygabryel.github.io/vibe-site-2026-12-27/"><img src="./assets/mo-animado.gif" alt="Mô, o mascote animado do Momentum" width="150"></a>
+</td>
+<td>
+  <strong>Um passo de cada vez.</strong><br><br>
+  Um espaço para construir hábitos, organizar a rotina, acompanhar metas e manter o foco. O Mô acompanha e motiva o usuário durante a jornada.<br><br>
+  <a href="https://wesleygabryel.github.io/vibe-site-2026-12-27/"><strong>Conhecer Momentum →</strong></a> · <a href="https://github.com/WesleyGabryel/vibe-site-2026-12-27">Ver código</a>
+</td>
+</tr>
+</table>
+
+### Mais projetos
+
 | Projeto | O que você encontra |
 | :--- | :--- |
-| **[Momentum](https://github.com/WesleyGabryel/vibe-site-2026-12-27)** | Painel de produtividade com metas, rotina, foco e o mascote Mô. [Abrir projeto](https://wesleygabryel.github.io/vibe-site-2026-12-27/) |
 | **[Estudos](https://github.com/WesleyGabryel/Estudos)** | Plataforma de estudos para concursos, simulados, flashcards, XP e acompanhamento de desempenho. |
 | **[Portfólio](https://github.com/WesleyGabryel/portifolio)** | Projeto de portfólio front-end com efeitos WebGL, animações e microinterações. |
 | **[Gesture Meme](https://github.com/WesleyGabryel/Phyton-memes)** | Experimento de visão computacional com reconhecimento de gestos e memes. |
 
 [Explorar todos os meus repositórios](https://github.com/WesleyGabryel?tab=repositories)
+
+## Radar de atividade
+
+<p align="center">
+  <img src="./assets/activity-radar.gif" width="100%" alt="Radar animado de 14 a 27 de dezembro de 2026: 177 commits nas branches principais dos quatro repositórios destacados; 4 dias com commits.">
+</p>
+
+<sub>Recorte de 14–27/12/2026 (UTC−04). Contagem de commits dos quatro repositórios destacados, não de contribuições individuais. Retrato do período, não um contador em tempo real.</sub>
 
 ## Minha caixa de ferramentas
 
@@ -37,10 +61,22 @@ Sou um estudante de programação de Ariquemes, Rondônia. Curto transformar ide
 
 No momento, estou aprofundando JavaScript e explorando animações com GSAP, Three.js e interfaces responsivas.
 
-## A realidade de um dev <img src="./assets/hackermans.gif" width="36" alt="Programando">
+## Memes de um dev <img src="./assets/hackermans.gif" width="36" alt="Programando">
 
 <p align="center">
   <img src="./assets/css-meme.gif" width="100%" alt="Meme animado original: eu às 23h59 só vou mexer mais um pixel; o CSS às 00h01 desorganiza o layout.">
+</p>
+
+<p align="center">
+  <img src="./assets/bug-timido.gif" width="100%" alt="Meme: depois de horas tentando reproduzir o bug, ele desaparece quando um colega olha.">
+</p>
+
+<p align="center">
+  <img src="./assets/build-success.gif" width="100%" alt="Meme: o build funciona de primeira e eu já me acho um gênio.">
+</p>
+
+<p align="center">
+  <img src="./assets/git-conflict.gif" width="100%" alt="Meme: meu plano era um commit rápido, mas o Git tinha outros planos e apresentou conflitos.">
 </p>
 
 <p align="center"><sub>O código pode dar erro. A vontade de evoluir continua.</sub></p>
