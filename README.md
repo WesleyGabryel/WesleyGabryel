@@ -41,6 +41,20 @@ Sou um estudante de programação de Ariquemes, Rondônia. Curto transformar ide
 
 [Explorar todos os meus repositórios](https://github.com/WesleyGabryel?tab=repositories)
 
+## Meu mapa de atividade
+
+<p align="center">
+  <img src="./assets/snake-atividade.svg" width="100%" alt="Cobrinha animada percorrendo o mapa anual dos commits dos meus projetos públicos.">
+</p>
+
+<p align="center">
+  <img src="./assets/atividade-3d.svg" width="100%" alt="Mapa isométrico com colunas que representam commits por dia nos últimos 365 dias.">
+</p>
+
+[Dados do mapa](./tools/year-activity.json) · [Atualizações automáticas](https://github.com/WesleyGabryel/WesleyGabryel/actions/workflows/activity.yml)
+
+<sub>Últimos 365 dias (UTC−04): commits nas branches padrão de nove projetos públicos, não a contagem pessoal de contribuições do GitHub. O repositório do perfil fica fora da contagem para não inflar o mapa com as atualizações automáticas.</sub>
+
 ## Radar de atividade
 
 <p align="center">
@@ -48,6 +62,16 @@ Sou um estudante de programação de Ariquemes, Rondônia. Curto transformar ide
 </p>
 
 <sub>Recorte de 14–27/12/2026 (UTC−04). Contagem de commits dos quatro repositórios destacados, não de contribuições individuais. Retrato do período, não um contador em tempo real.</sub>
+
+## Outros experimentos
+
+| Repositório | Área |
+| :--- | :--- |
+| [Academia X](https://github.com/WesleyGabryel/Academia-X) | Interface de academia em React |
+| [Nike](https://github.com/WesleyGabryel/nike) | Estudo de vitrine de produtos (não oficial) |
+| [Starbucks](https://github.com/WesleyGabryel/Starbucks) | Estudo visual de catálogo (não oficial) |
+| [Receitas](https://github.com/WesleyGabryel/Receitasprojeto) | Exercício de HTML e CSS |
+| [Projetos Trainer](https://github.com/WesleyGabryel/Projetostrainer) | Estudos de interface e HTML/CSS |
 
 ## Minha caixa de ferramentas
 

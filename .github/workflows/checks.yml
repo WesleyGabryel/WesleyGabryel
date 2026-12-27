@@ -1,0 +1,25 @@
+name: Validar perfil
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gerar SVGs a partir do snapshot e verificar arquivos locais
+        run: |
+          python3 tools/update_activity.py
+          python3 - <<'PYTHON'
+          import pathlib, re, xml.etree.ElementTree as ET
+          root = pathlib.Path('.')
+          for asset in re.findall(r'(?:src="|\]\()\./([^"\s)]+)', (root/'README.md').read_text()):
+              assert (root/asset).is_file(), asset
+          for p in (root/'assets').glob('atividade-*.svg'):
+              ET.parse(p)
+          ET.parse(root/'assets/snake-atividade.svg')
+          PYTHON
