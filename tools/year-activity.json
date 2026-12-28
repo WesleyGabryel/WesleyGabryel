@@ -7,7 +7,7 @@
     "Projetostrainer": 12,
     "Receitasprojeto": 36,
     "Starbucks": 59,
-    "WesleyGabryel": 8,
+    "WesleyGabryel": 9,
     "nike": 11,
     "portifolio": 25,
     "vibe-site-2026-12-27": 62
@@ -47,7 +47,8 @@
     },
     "WesleyGabryel": {
       "2026-08-02": 4,
-      "2026-12-27": 4
+      "2026-12-27": 4,
+      "2026-12-28": 1
     },
     "nike": {
       "2026-08-12": 10,
@@ -63,5 +64,47 @@
     }
   },
   "timezone": "UTC-04:00",
-  "to": "2026-12-28"
+  "to": "2026-12-28",
+  "versions": {
+    "Academia-X": [
+      "main",
+      "2026-12-27T07:25:20Z"
+    ],
+    "EFOMM": [
+      "main",
+      "2026-12-28T00:29:03Z"
+    ],
+    "Estudos": [
+      "main",
+      "2026-12-27T07:25:44Z"
+    ],
+    "Phyton-memes": [
+      "main",
+      "2026-12-27T07:25:24Z"
+    ],
+    "Projetostrainer": [
+      "main",
+      "2026-12-27T07:25:26Z"
+    ],
+    "Receitasprojeto": [
+      "main",
+      "2026-12-27T07:25:32Z"
+    ],
+    "Starbucks": [
+      "main",
+      "2026-12-27T07:25:31Z"
+    ],
+    "nike": [
+      "main",
+      "2026-12-27T07:25:21Z"
+    ],
+    "portifolio": [
+      "main",
+      "2026-12-27T07:25:26Z"
+    ],
+    "vibe-site-2026-12-27": [
+      "main",
+      "2026-12-27T07:26:10Z"
+    ]
+  }
 }
