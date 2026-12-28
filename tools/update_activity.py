@@ -1,4 +1,4 @@
-"""Render verified public repository activity. No private data, browser history or tokens.
+"""Render verified activity across public, non-fork owned repositories.
 Run without arguments to render a saved snapshot; --refresh fetches public commits.
 """
 import argparse
@@ -6,63 +6,112 @@ import collections
 import datetime as dt
 import html
 import json
+import os
 import pathlib
 import urllib.parse
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SNAPSHOT = ROOT / 'tools/year-activity.json'
-REPOS = ('Academia-X', 'Estudos', 'nike', 'Phyton-memes', 'portifolio',
-         'Projetostrainer', 'Receitasprojeto', 'Starbucks', 'vibe-site-2026-12-27')
 TZ = dt.timezone(dt.timedelta(hours=-4))
 OWNER = 'WesleyGabryel'
 COLORS = ('#21302b', '#395945', '#57985a', '#83c765', '#b5f46b')
-def get_json(path, params=None):
-    url = 'https://api.github.com/repos/' + OWNER + '/' + path
+
+def get_json(path, params=None, empty_ok=False):
+    url = 'https://api.github.com/' + path
     if params:
         url += '?' + urllib.parse.urlencode(params)
-    req = urllib.request.Request(url, headers={'Accept':'application/vnd.github+json',
-          'User-Agent':'WesleyGabryel-public-activity'})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+    headers = {'Accept': 'application/vnd.github+json',
+               'User-Agent': 'WesleyGabryel-public-activity',
+               'X-GitHub-Api-Version': '2022-11-28'}
+    # The workflow token is restricted to its own repository; other requests
+    # use public endpoints and never request or reveal private repository data.
+    token = os.environ.get('GH_TOKEN')
+    if token and path.startswith(f'repos/{OWNER}/{OWNER}/'):
+        headers['Authorization'] = 'Bearer ' + token
+    req = urllib.request.Request(url, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as response:
+            return json.load(response)
+    except urllib.error.HTTPError as error:
+        if empty_ok and error.code == 409:
+            return []
+        raise
+
+def paginate(path, params=None, empty_ok=False):
+    for page in range(1, 101):
+        batch = get_json(path, {**(params or {}), 'per_page':100, 'page':page},
+                         empty_ok=empty_ok)
+        if not isinstance(batch, list):
+            raise RuntimeError('Unexpected API response for ' + path)
+        yield from batch
+        if len(batch) < 100:
+            return
+    raise RuntimeError('Incomplete pagination: ' + path)
+
+def is_profile_automation(obj):
+    login = (obj.get('author') or {}).get('login', '')
+    message = obj['commit']['message']
+    return login.endswith('[bot]') or message.startswith((
+        'chore(profile): atualizar mapa de atividade real',
+        'chore(profile): atualizar atividade',
+    ))
 
 def fetch():
     now = dt.datetime.now(TZ)
     start = now.date() - dt.timedelta(days=364)
-    since = dt.datetime.combine(start, dt.time.min, TZ).astimezone(dt.timezone.utc)
-    result = {}
-    for name in REPOS:
-        meta = get_json(name)
-        if meta.get('private') or meta.get('visibility') != 'public':
-            raise RuntimeError('Not a public repository: ' + name)
+    prior = json.loads(SNAPSHOT.read_text(encoding='utf-8')) if SNAPSHOT.exists() else {}
+    repos = [r for r in paginate(f'users/{OWNER}/repos', {'type':'owner'})
+             if not r['private'] and not r['fork']
+             and r['owner']['login'].lower() == OWNER.lower()]
+    if not repos:
+        raise RuntimeError('No public repositories returned; keeping previous snapshot')
+    result, all_time, versions = {}, {}, {}
+    for repo in sorted(repos, key=lambda r:r['name'].lower()):
+        name = repo['name']
+        profile = name.lower() == OWNER.lower()
+        branch = repo['default_branch']
+        fingerprint = [branch, repo['pushed_at']]
+        # Unchanged projects reuse verified counts; the profile is re-read to
+        # avoid including its own automation commits or creating a commit loop.
+        if (not profile and repo['pushed_at'] and prior.get('versions', {}).get(name) == fingerprint
+                and name in prior.get('all_time', {}) and prior.get('to', '') <= now.date().isoformat()):
+            result[name] = {day:n for day,n in prior['repos'][name].items()
+                            if start.isoformat() <= day <= now.date().isoformat()}
+            all_time[name] = prior['all_time'][name]
+            versions[name] = fingerprint
+            continue
         days = collections.Counter()
         seen = set()
-        for page in range(1, 101):
-            batch = get_json(name + '/commits', {'sha':meta['default_branch'],
-                'since':since.isoformat(), 'until':now.astimezone(dt.timezone.utc).isoformat(),
-                'per_page':100, 'page':page})
-            for obj in batch:
-                if obj['sha'] in seen:
-                    continue
-                seen.add(obj['sha'])
-                when = dt.datetime.fromisoformat(obj['commit']['committer']['date'].replace('Z','+00:00')).astimezone(TZ).date()
-                if start <= when <= now.date():
-                    days[when.isoformat()] += 1
-            if len(batch) < 100:
-                break
-        else:
-            raise RuntimeError('Incomplete pagination: ' + name)
+        count = 0
+        path = f'repos/{OWNER}/{urllib.parse.quote(name, safe="")}/commits'
+        for obj in paginate(path, {'sha':branch}, empty_ok=True):
+            if obj['sha'] in seen:
+                continue
+            seen.add(obj['sha'])
+            if profile and is_profile_automation(obj):
+                continue
+            count += 1
+            when = dt.datetime.fromisoformat(obj['commit']['committer']['date'].replace('Z','+00:00')).astimezone(TZ).date()
+            if start <= when <= now.date():
+                days[when.isoformat()] += 1
         result[name] = dict(sorted(days.items()))
+        all_time[name] = count
+        if not profile:
+            versions[name] = fingerprint
     return {'from':start.isoformat(), 'to':now.date().isoformat(),
-            'timezone':'UTC-04:00', 'repos':result}
+            'timezone':'UTC-04:00', 'repos':result, 'all_time':all_time,
+            'versions':versions}
 
 def validate(data):
     start, end = map(dt.date.fromisoformat,(data['from'],data['to']))
     assert (end-start).days == 364
-    assert set(data['repos'])==set(REPOS)
-    total=collections.Counter()
-    for counts in data['repos'].values():
+    assert data['repos'] and set(data['repos']) == set(data['all_time'])
+    total = collections.Counter()
+    for name, counts in data['repos'].items():
+        assert isinstance(data['all_time'][name],int) and data['all_time'][name] >= sum(counts.values())
         for date,count in counts.items():
             assert start<=dt.date.fromisoformat(date)<=end and isinstance(count,int) and count>0
             total[date]+=count
@@ -87,8 +136,8 @@ def render(data):
     weeks=last//7+1
     days=[(origin+dt.timedelta(days=i),i//7,i%7) for i in range(last+1) if origin+dt.timedelta(days=i)>=start]
     n=sum(total.values()); active=len(total); stamp=f'{start:%d/%m/%Y} – {end:%d/%m/%Y} (UTC−04)'
-    title=f'{n} commits · {active} dias ativos · {len(REPOS)} repositórios públicos'
-    summary='Commits nas branches padrão dos nove projetos; não são contribuições pessoais. O README do perfil não entra na contagem.'
+    title=f"{n} commits · {active} dias ativos · {len(data['repos'])} repositórios públicos"
+    summary='Commits nas branches padrão dos repositórios públicos próprios; exclui automação do perfil.'
     dur=38
     step=15; x0=58; y0=96
     points=[]
@@ -133,13 +182,48 @@ def render(data):
         iso.append(f'<g><title>{date}: {k} commits</title>'+poly(front,'#284631' if k else '#192721')+poly(side,'#447548' if k else '#20332a')+poly(top,color(k))+'</g>')
     iso.append(text(28,268,'Altura e cor representam volume por dia (escala visual comprimida).',13,'#92aaa0'))
     iso.append(text(28,292,stamp,12,'#92aaa0'))
-    iso.append(text(28,313,'9 projetos · branches padrão · exclui commits automáticos do perfil',12,'#92aaa0'))
+    iso.append(text(28,313,f"{len(data['repos'])} repositórios · branches padrão · exclui automação do perfil",12,'#92aaa0'))
     iso.append('</svg>')
     for filename,parts in [('snake-atividade.svg',snake),('atividade-3d.svg',iso)]:
         result='\n'.join(parts)+'\n'
         ET.fromstring(result)
         (ROOT/'assets'/filename).write_text(result,encoding='utf-8')
+    render_radar(data, total)
     return n,active
+
+def render_radar(data, daily):
+    total = sum(data['all_time'].values())
+    end = dt.date.fromisoformat(data['to'])
+    recent = sum(n for day,n in daily.items() if dt.date.fromisoformat(day) >= end-dt.timedelta(days=6))
+    desc = 'Total histórico de commits das branches padrão dos repositórios públicos próprios, sem automação do perfil.'
+    parts = base(f'Radar de atividade | {total} commits', desc, 258)
+    parts.extend([
+        text(28,34,'RADAR DE ATIVIDADE',20,'#b5f46b','font-weight="700"'),
+        text(28,62,'COMMITS · HISTÓRICO TOTAL',12,'#92aaa0','font-weight="600"'),
+        text(28,132,str(total),58,'#b5f46b','font-weight="800"'),
+        text(30,161,f"{len(data['repos'])} repositórios públicos",18),
+        text(30,188,f"{recent} commits nos últimos 7 dias",15,'#92aaa0'),
+        text(28,233,f"Dados verificados até {end:%d/%m/%Y} · UTC−04",13,'#92aaa0'),
+        '<g transform="translate(730 122)">',
+        '<circle r="100" fill="#182b25" stroke="#395945" stroke-width="2"/>',
+        '<circle r="75" fill="none" stroke="#395945"/>',
+        '<circle r="50" fill="none" stroke="#395945"/>',
+        '<circle r="25" fill="none" stroke="#395945"/>',
+        '<path d="M-100 0H100M0 -100V100" stroke="#395945"/>',
+        '<path d="M0 0 L0 -99 A99 99 0 0 1 70 -70 Z" fill="#83c765" opacity=".22"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5s" repeatCount="indefinite"/></path>',
+        '<path d="M0 0 L0 -99" stroke="#b5f46b" stroke-width="2"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5s" repeatCount="indefinite"/></path>',
+        '<circle r="5" fill="#b5f46b"/>',
+    ])
+    for i, (name,count) in enumerate(sorted(data['all_time'].items(),key=lambda item:(-item[1],item[0].lower()))[:6]):
+        import math
+        angle=i*2*math.pi/6 + .35
+        radius=23+min(68,count**.5*5)
+        x,y=round(radius*math.cos(angle),1),round(radius*math.sin(angle),1)
+        parts.append(f'<circle cx="{x}" cy="{y}" r="5" fill="#b5f46b"><title>{html.escape(name)}: {count} commits</title><animate attributeName="opacity" values="1;.4;1" dur="2s" begin="{i*.2}s" repeatCount="indefinite"/></circle>')
+    parts.extend(['</g>', '</svg>'])
+    svg='\n'.join(parts)+'\n'
+    ET.fromstring(svg)
+    (ROOT/'assets'/'activity-radar.svg').write_text(svg,encoding='utf-8')
 
 def main():
     parser=argparse.ArgumentParser()
@@ -149,6 +233,6 @@ def main():
     n,active=render(data)
     if args.refresh:
         SNAPSHOT.write_text(json.dumps(data,ensure_ascii=False,indent=2,sort_keys=True)+'\n',encoding='utf-8')
-    print(f'{n} commits, {active} dias ativos; {len(REPOS)} projetos')
+    print(f"{sum(data['all_time'].values())} commits históricos; {n} nos últimos 365 dias; {active} dias ativos; {len(data['repos'])} repositórios")
 if __name__=='__main__':
     main()

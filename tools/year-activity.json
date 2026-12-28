@@ -1,9 +1,25 @@
 {
-  "from": "2025-12-28",
+  "all_time": {
+    "Academia-X": 3,
+    "EFOMM": 188,
+    "Estudos": 105,
+    "Phyton-memes": 2,
+    "Projetostrainer": 12,
+    "Receitasprojeto": 36,
+    "Starbucks": 59,
+    "WesleyGabryel": 8,
+    "nike": 11,
+    "portifolio": 25,
+    "vibe-site-2026-12-27": 62
+  },
+  "from": "2025-12-29",
   "repos": {
     "Academia-X": {
       "2026-07-19": 2,
       "2026-12-27": 1
+    },
+    "EFOMM": {
+      "2026-12-27": 188
     },
     "Estudos": {
       "2026-12-23": 36,
@@ -29,6 +45,10 @@
       "2026-08-10": 28,
       "2026-12-27": 1
     },
+    "WesleyGabryel": {
+      "2026-08-02": 4,
+      "2026-12-27": 4
+    },
     "nike": {
       "2026-08-12": 10,
       "2026-12-27": 1
@@ -43,5 +63,5 @@
     }
   },
   "timezone": "UTC-04:00",
-  "to": "2026-12-27"
+  "to": "2026-12-28"
 }

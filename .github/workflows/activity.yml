@@ -1,7 +1,7 @@
-name: Atualizar mapa de atividade
+name: Atualizar radar e mapa de atividade
 on:
   schedule:
-    - cron: '23 12 * * *'
+    - cron: '7,17,27,37,47,57 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -19,11 +19,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Consultar somente os nove repositórios públicos e renderizar
+      - name: Consultar repositórios públicos e renderizar radar e mapas
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python3 tools/update_activity.py --refresh
       - name: Publicar somente se os dados mudaram
         run: |
-          git add tools/year-activity.json assets/snake-atividade.svg assets/atividade-3d.svg
+          git add tools/year-activity.json assets/snake-atividade.svg assets/atividade-3d.svg assets/activity-radar.svg
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

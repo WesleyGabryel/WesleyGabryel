@@ -44,7 +44,7 @@ Sou um estudante de programação de Ariquemes, Rondônia. Curto transformar ide
 ## Meu mapa de atividade
 
 <p align="center">
-  <img src="./assets/snake-atividade.svg" width="100%" alt="Cobrinha animada percorrendo o mapa anual dos commits dos meus projetos públicos.">
+  <img src="./assets/snake-atividade.svg" width="100%" alt="Cobrinha animada percorrendo o mapa anual dos commits dos meus repositórios públicos.">
 </p>
 
 <p align="center">
@@ -53,15 +53,15 @@ Sou um estudante de programação de Ariquemes, Rondônia. Curto transformar ide
 
 [Dados do mapa](./tools/year-activity.json) · [Atualizações automáticas](https://github.com/WesleyGabryel/WesleyGabryel/actions/workflows/activity.yml)
 
-<sub>Últimos 365 dias (UTC−04): commits nas branches padrão de nove projetos públicos, não a contagem pessoal de contribuições do GitHub. O repositório do perfil fica fora da contagem para não inflar o mapa com as atualizações automáticas.</sub>
+<sub>Últimos 365 dias (UTC−04): commits nas branches padrão dos repositórios públicos próprios (sem forks). Commits automáticos de atualização do perfil são ignorados para não inflar a contagem. Não equivale ao total de contribuições pessoais do GitHub.</sub>
 
 ## Radar de atividade
 
 <p align="center">
-  <img src="./assets/activity-radar.gif" width="100%" alt="Radar animado de 14 a 27 de dezembro de 2026: 177 commits nas branches principais dos quatro repositórios destacados; 4 dias com commits.">
+  <img src="./assets/activity-radar.svg" width="100%" alt="Radar animado com o total histórico atualizado dos commits dos repositórios públicos.">
 </p>
 
-<sub>Recorte de 14–27/12/2026 (UTC−04). Contagem de commits dos quatro repositórios destacados, não de contribuições individuais. Retrato do período, não um contador em tempo real.</sub>
+<sub>O radar soma o histórico das branches padrão dos repositórios públicos próprios, incluindo novos projetos automaticamente. O GitHub Actions consulta os dados a cada 10 minutos (sujeito a atrasos) e publica apenas quando há mudanças. Repositórios privados, forks e commits automáticos do perfil não entram na contagem.</sub>
 
 ## Outros experimentos
 
