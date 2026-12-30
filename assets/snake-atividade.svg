@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 258" role="img" aria-label="Snake de atividade | 639 commits · 17 dias ativos · 15 repositórios públicos">
-<title>Snake de atividade | 639 commits · 17 dias ativos · 15 repositórios públicos</title><desc>Commits nas branches padrão dos repositórios públicos próprios; exclui automação do perfil.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 258" role="img" aria-label="Snake de atividade | 643 commits · 17 dias ativos · 15 repositórios públicos">
+<title>Snake de atividade | 643 commits · 17 dias ativos · 15 repositórios públicos</title><desc>Commits nas branches padrão dos repositórios públicos próprios; exclui automação do perfil.</desc>
 <rect x="1" y="1" width="918" height="256" rx="18" fill="#121c1e" stroke="#395044" stroke-width="2"/>
 <text x="28" y="34" font-family="system-ui, sans-serif" font-size="20" fill="#b5f46b" font-weight="700">SNAKE DE ATIVIDADE</text>
-<text x="28" y="60" font-family="system-ui, sans-serif" font-size="15" fill="#e8f1e8" >639 commits · 17 dias ativos · 15 repositórios públicos</text>
+<text x="28" y="60" font-family="system-ui, sans-serif" font-size="15" fill="#e8f1e8" >643 commits · 17 dias ativos · 15 repositórios públicos</text>
 <text x="890" y="34" font-family="system-ui, sans-serif" font-size="13" fill="#92aaa0" text-anchor="end">365 DIAS</text>
 <rect x="58" y="141" width="12" height="12" rx="3" fill="#21302b"><title>2025-12-31: 0 commits</title></rect>
 <rect x="58" y="156" width="12" height="12" rx="3" fill="#21302b"><title>2026-01-01: 0 commits</title></rect>
@@ -368,7 +368,7 @@
 <rect x="838" y="96" width="12" height="12" rx="3" fill="#b5f46b"><title>2026-12-27: 262 commits</title><animate attributeName="opacity" values="1;1;0.22;0.22" keyTimes="0;0.14054;0.14454;1" dur="38s" repeatCount="indefinite"/></rect>
 <rect x="838" y="111" width="12" height="12" rx="3" fill="#57985a"><title>2026-12-28: 14 commits</title><animate attributeName="opacity" values="1;1;0.22;0.22" keyTimes="0;0.14324;0.14724;1" dur="38s" repeatCount="indefinite"/></rect>
 <rect x="838" y="126" width="12" height="12" rx="3" fill="#b5f46b"><title>2026-12-29: 95 commits</title><animate attributeName="opacity" values="1;1;0.22;0.22" keyTimes="0;0.42703;0.43103;1" dur="38s" repeatCount="indefinite"/></rect>
-<rect x="838" y="141" width="12" height="12" rx="3" fill="#83c765"><title>2026-12-30: 19 commits</title><animate attributeName="opacity" values="1;1;0.22;0.22" keyTimes="0;0.42973;0.43373;1" dur="38s" repeatCount="indefinite"/></rect>
+<rect x="838" y="141" width="12" height="12" rx="3" fill="#83c765"><title>2026-12-30: 23 commits</title><animate attributeName="opacity" values="1;1;0.22;0.22" keyTimes="0;0.42973;0.43373;1" dur="38s" repeatCount="indefinite"/></rect>
 <text x="36" y="107" font-family="system-ui, sans-serif" font-size="10" fill="#819a90" >D</text>
 <text x="36" y="137" font-family="system-ui, sans-serif" font-size="10" fill="#819a90" >T</text>
 <text x="36" y="167" font-family="system-ui, sans-serif" font-size="10" fill="#819a90" >Q</text>
