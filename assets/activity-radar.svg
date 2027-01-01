@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 258" role="img" aria-label="Radar de atividade | 715 commits">
-<title>Radar de atividade | 715 commits</title><desc>Total histórico de commits das branches padrão dos repositórios públicos próprios, sem automação do perfil.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 258" role="img" aria-label="Radar de atividade | 793 commits">
+<title>Radar de atividade | 793 commits</title><desc>Total histórico de commits das branches padrão dos repositórios públicos próprios, sem automação do perfil.</desc>
 <rect x="1" y="1" width="918" height="256" rx="18" fill="#121c1e" stroke="#395044" stroke-width="2"/>
 <text x="28" y="34" font-family="system-ui, sans-serif" font-size="20" fill="#b5f46b" font-weight="700">RADAR DE ATIVIDADE</text>
 <text x="28" y="62" font-family="system-ui, sans-serif" font-size="12" fill="#92aaa0" font-weight="600">COMMITS · HISTÓRICO TOTAL</text>
-<text x="28" y="132" font-family="system-ui, sans-serif" font-size="58" fill="#b5f46b" font-weight="800">715</text>
+<text x="28" y="132" font-family="system-ui, sans-serif" font-size="58" fill="#b5f46b" font-weight="800">793</text>
 <text x="30" y="161" font-family="system-ui, sans-serif" font-size="18" fill="#e8f1e8" >15 repositórios públicos</text>
-<text x="30" y="188" font-family="system-ui, sans-serif" font-size="15" fill="#92aaa0" >478 commits nos últimos 7 dias</text>
-<text x="28" y="233" font-family="system-ui, sans-serif" font-size="13" fill="#92aaa0" >Dados verificados até 31/12/2026 · UTC−04</text>
+<text x="30" y="188" font-family="system-ui, sans-serif" font-size="15" fill="#92aaa0" >556 commits nos últimos 7 dias</text>
+<text x="28" y="233" font-family="system-ui, sans-serif" font-size="13" fill="#92aaa0" >Dados verificados até 01/01/2027 · UTC−04</text>
 <g transform="translate(730 122)">
 <circle r="100" fill="#182b25" stroke="#395945" stroke-width="2"/>
 <circle r="75" fill="none" stroke="#395945"/>
@@ -17,8 +17,8 @@
 <path d="M0 0 L0 -99" stroke="#b5f46b" stroke-width="2"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5s" repeatCount="indefinite"/></path>
 <circle r="5" fill="#b5f46b"/>
 <circle cx="85.5" cy="31.2" r="5" fill="#b5f46b"><title>EFOMM: 202 commits</title><animate attributeName="opacity" values="1;.4;1" dur="2s" begin="0.0s" repeatCount="indefinite"/></circle>
-<circle cx="12.8" cy="73.1" r="5" fill="#b5f46b"><title>Estudos: 105 commits</title><animate attributeName="opacity" values="1;.4;1" dur="2s" begin="0.2s" repeatCount="indefinite"/></circle>
-<circle cx="-54.2" cy="45.4" r="5" fill="#b5f46b"><title>444: 91 commits</title><animate attributeName="opacity" values="1;.4;1" dur="2s" begin="0.4s" repeatCount="indefinite"/></circle>
+<circle cx="15.2" cy="86.7" r="5" fill="#b5f46b"><title>444: 169 commits</title><animate attributeName="opacity" values="1;.4;1" dur="2s" begin="0.2s" repeatCount="indefinite"/></circle>
+<circle cx="-56.9" cy="47.7" r="5" fill="#b5f46b"><title>Estudos: 105 commits</title><animate attributeName="opacity" values="1;.4;1" dur="2s" begin="0.4s" repeatCount="indefinite"/></circle>
 <circle cx="-58.6" cy="-21.4" r="5" fill="#b5f46b"><title>vibe-site-2026-12-27: 62 commits</title><animate attributeName="opacity" values="1;.4;1" dur="2s" begin="0.6000000000000001s" repeatCount="indefinite"/></circle>
 <circle cx="-10.6" cy="-60.5" r="5" fill="#b5f46b"><title>Starbucks: 59 commits</title><animate attributeName="opacity" values="1;.4;1" dur="2s" begin="0.8s" repeatCount="indefinite"/></circle>
 <circle cx="43.9" cy="-36.8" r="5" fill="#b5f46b"><title>revis-o: 47 commits</title><animate attributeName="opacity" values="1;.4;1" dur="2s" begin="1.0s" repeatCount="indefinite"/></circle>
