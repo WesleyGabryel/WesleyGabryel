@@ -4,9 +4,9 @@
 <text x="28" y="34" font-family="system-ui, sans-serif" font-size="20" fill="#b5f46b" font-weight="700">RADAR DE ATIVIDADE</text>
 <text x="28" y="62" font-family="system-ui, sans-serif" font-size="12" fill="#92aaa0" font-weight="600">COMMITS · HISTÓRICO TOTAL</text>
 <text x="28" y="132" font-family="system-ui, sans-serif" font-size="58" fill="#b5f46b" font-weight="800">798</text>
-<text x="30" y="161" font-family="system-ui, sans-serif" font-size="18" fill="#e8f1e8" >15 repositórios públicos</text>
-<text x="30" y="188" font-family="system-ui, sans-serif" font-size="15" fill="#92aaa0" >561 commits nos últimos 7 dias</text>
-<text x="28" y="233" font-family="system-ui, sans-serif" font-size="13" fill="#92aaa0" >Dados verificados até 01/01/2027 · UTC−04</text>
+<text x="30" y="161" font-family="system-ui, sans-serif" font-size="18" fill="#e8f1e8" >16 repositórios públicos</text>
+<text x="30" y="188" font-family="system-ui, sans-serif" font-size="15" fill="#92aaa0" >549 commits nos últimos 7 dias</text>
+<text x="28" y="233" font-family="system-ui, sans-serif" font-size="13" fill="#92aaa0" >Dados verificados até 02/01/2027 · UTC−04</text>
 <g transform="translate(730 122)">
 <circle r="100" fill="#182b25" stroke="#395945" stroke-width="2"/>
 <circle r="75" fill="none" stroke="#395945"/>
